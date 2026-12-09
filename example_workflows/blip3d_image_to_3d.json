@@ -1,11 +1,11 @@
 {
-  "id": "3a46f231-0aa4-4e01-a2cf-f0d3844e23e1",
+  "id": "5f389de9-2f3b-4e4f-b1db-c19a82f663f2",
   "revision": 0,
-  "last_node_id": 7,
-  "last_link_id": 6,
+  "last_node_id": 14,
+  "last_link_id": 7,
   "nodes": [
     {
-      "id": 7,
+      "id": 14,
       "type": "Note",
       "pos": [
         100,
@@ -36,8 +36,8 @@
         130
       ],
       "size": [
-        282.798828125,
-        102
+        353.85546875,
+        314
       ],
       "flags": {},
       "order": 0,
@@ -53,7 +53,7 @@
           "link": null
         },
         {
-          "localized_name": "choose file to upload",
+          "localized_name": "choisissez le fichier à télécharger",
           "name": "upload",
           "type": "IMAGEUPLOAD",
           "widget": {
@@ -68,12 +68,11 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            2,
-            4
+            2
           ]
         },
         {
-          "localized_name": "MASK",
+          "localized_name": "MASQUE",
           "name": "MASK",
           "type": "MASK",
           "links": null
@@ -102,7 +101,7 @@
         362
       ],
       "size": [
-        321.6919921875,
+        423.095703125,
         58
       ],
       "flags": {},
@@ -110,7 +109,7 @@
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "bg_removal_name",
+          "localized_name": "nom_du_modèle_de_suppression_arrière-plan",
           "name": "bg_removal_name",
           "type": "COMBO",
           "widget": {
@@ -121,14 +120,15 @@
       ],
       "outputs": [
         {
-          "localized_name": "bg_model",
+          "localized_name": "modèle_bg",
           "name": "bg_model",
           "type": "BACKGROUND_REMOVAL",
           "links": [
-            1
+            3
           ]
         }
       ],
+      "title": "Load Background Removal Model",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.47.5",
@@ -139,51 +139,6 @@
       ],
       "widgets_values_named": {
         "bg_removal_name": "birefnet.safetensors"
-      }
-    },
-    {
-      "id": 3,
-      "type": "RemoveBackground",
-      "pos": [
-        521.6919921875,
-        130
-      ],
-      "size": [
-        181.705078125,
-        46
-      ],
-      "flags": {},
-      "order": 3,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "bg_removal_model",
-          "name": "bg_removal_model",
-          "type": "BACKGROUND_REMOVAL",
-          "link": 1
-        },
-        {
-          "localized_name": "image",
-          "name": "image",
-          "type": "IMAGE",
-          "link": 2
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "mask",
-          "name": "mask",
-          "type": "MASK",
-          "links": [
-            5
-          ]
-        }
-      ],
-      "title": "Remove Background (mask for BLIP-3D)",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.47.5",
-        "Node name for S&R": "RemoveBackground"
       }
     },
     {
@@ -235,7 +190,7 @@
           "name": "blip3d",
           "type": "BLIP3D_MODEL",
           "links": [
-            3
+            1
           ]
         }
       ],
@@ -259,35 +214,63 @@
       "id": 5,
       "type": "BLIP3DImageTo3D",
       "pos": [
-        803.3970703125,
+        623.095703125,
         130
       ],
       "size": [
-        270,
-        242
+        275.513671875,
+        322
       ],
       "flags": {},
-      "order": 4,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "blip3d",
           "name": "blip3d",
           "type": "BLIP3D_MODEL",
-          "link": 3
+          "link": 1
         },
         {
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 4
+          "link": 2
+        },
+        {
+          "localized_name": "bg_removal_model",
+          "name": "bg_removal_model",
+          "shape": 7,
+          "type": "BACKGROUND_REMOVAL",
+          "link": 3
         },
         {
           "localized_name": "mask",
           "name": "mask",
           "shape": 7,
           "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "image_2",
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "localized_name": "image_3",
+          "name": "image_3",
+          "shape": 7,
+          "type": "IMAGE",
           "link": 5
+        },
+        {
+          "localized_name": "image_4",
+          "name": "image_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 6
         },
         {
           "localized_name": "seed",
@@ -350,7 +333,7 @@
           "name": "model_3d",
           "type": "FILE_3D_GLB",
           "links": [
-            6
+            7
           ]
         },
         {
@@ -394,7 +377,7 @@
       "id": 6,
       "type": "SaveGLB",
       "pos": [
-        1173.3970703125,
+        998.609375,
         130
       ],
       "size": [
@@ -402,17 +385,17 @@
         550
       ],
       "flags": {},
-      "order": 5,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "mesh",
+          "localized_name": "maillage",
           "name": "mesh",
           "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
-          "link": 6
+          "link": 7
         },
         {
-          "localized_name": "filename_prefix",
+          "localized_name": "préfixe_du_nom_de_fichier",
           "name": "filename_prefix",
           "type": "STRING",
           "widget": {
@@ -431,6 +414,7 @@
         }
       ],
       "outputs": [],
+      "title": "Save 3D Model",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.47.5",
@@ -444,27 +428,206 @@
         "filename_prefix": "3d/blip3d",
         "image": ""
       }
+    },
+    {
+      "id": 11,
+      "type": "LoadImage",
+      "pos": [
+        100,
+        786
+      ],
+      "size": [
+        353.85546875,
+        314
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choisissez le fichier à télécharger",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "localized_name": "MASQUE",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "View 2 (optional)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.5",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 12,
+      "type": "LoadImage",
+      "pos": [
+        100,
+        1018
+      ],
+      "size": [
+        353.85546875,
+        102
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choisissez le fichier à télécharger",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "MASQUE",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "View 3 (optional)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.5",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 13,
+      "type": "LoadImage",
+      "pos": [
+        100,
+        1250
+      ],
+      "size": [
+        353.85546875,
+        102
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choisissez le fichier à télécharger",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "MASQUE",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "View 4 (optional)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.5",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
     }
   ],
   "links": [
     [
       1,
-      2,
-      0,
-      3,
-      0,
-      "BACKGROUND_REMOVAL"
-    ],
-    [
-      2,
-      1,
-      0,
-      3,
-      1,
-      "IMAGE"
-    ],
-    [
-      3,
       4,
       0,
       5,
@@ -472,7 +635,7 @@
       "BLIP3D_MODEL"
     ],
     [
-      4,
+      2,
       1,
       0,
       5,
@@ -480,15 +643,39 @@
       "IMAGE"
     ],
     [
-      5,
       3,
+      2,
       0,
       5,
       2,
-      "MASK"
+      "BACKGROUND_REMOVAL"
+    ],
+    [
+      4,
+      11,
+      0,
+      5,
+      4,
+      "IMAGE"
+    ],
+    [
+      5,
+      12,
+      0,
+      5,
+      5,
+      "IMAGE"
     ],
     [
       6,
+      13,
+      0,
+      5,
+      6,
+      "IMAGE"
+    ],
+    [
+      7,
       5,
       0,
       6,
@@ -500,10 +687,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.9,
+      "scale": 1,
       "offset": [
-        416,
-        110
+        0,
+        0
       ]
     }
   },

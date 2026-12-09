@@ -102,20 +102,32 @@ class BLIP3DImageTo3D:
     FUNCTION = "run"
     RETURN_TYPES = ("FILE_3D_GLB", "FILE_3D_GLB", "STRING")
     RETURN_NAMES = ("model_3d", "shape_only", "info")
-    DESCRIPTION = ("One picture, or a batch of two to four unposed views of the same object, to a textured 3D model "
-                   "with PBR materials. Give the object on its own: connect a foreground mask (Remove Background's "
-                   "mask: white = object). " + LICENCE_NOTE)
+    DESCRIPTION = ("One picture, or two to four unposed views of the same object, to a textured 3D model with PBR "
+                   "materials. Extra views go in image_2..image_4 (any size each) or as a batch in image. The object must "
+                   "stand on its own: connect a background removal model (every picture is cut out with it), or a "
+                   "foreground mask for the first picture. " + LICENCE_NOTE)
 
     @classmethod
     def INPUT_TYPES(cls):
+        view = lambda n: ("IMAGE", {"tooltip": f"View {n} of the same object, from another angle (optional; no camera pose needed)."})  # noqa: E731
         return {"required": {"blip3d": ("BLIP3D_MODEL",),
                              "image": ("IMAGE", {"tooltip": "One picture, or a batch of 2-4 views of the same object (no camera poses needed)."}),
                              **_COMMON},
-                "optional": {"mask": ("MASK", {"tooltip": "Foreground mask, white = object (Remove Background's output). "
-                                                          "Load Image's mask is the opposite: invert it first. Without a mask the whole frame is the object."})}}
+                "optional": {"bg_removal_model": ("BACKGROUND_REMOVAL", {"tooltip": "Load Background Removal Model's output: every picture, extra views included, is cut out with it."}),
+                             "mask": ("MASK", {"tooltip": "Foreground mask of the first picture, white = object (Remove Background's output); used instead of the "
+                                                          "background removal model for that picture. Load Image's mask is the opposite: invert it first."}),
+                             "image_2": view(2), "image_3": view(3), "image_4": view(4)}}
 
-    def run(self, blip3d, image, seed, structure_steps, shape_steps, material_steps, faces, texture_size, mask=None):
-        images = runtime.comfy_to_pil(image, mask)
+    def run(self, blip3d, image, seed, structure_steps, shape_steps, material_steps, faces, texture_size,
+            mask=None, bg_removal_model=None, image_2=None, image_3=None, image_4=None):
+        def cut(img):
+            return bg_removal_model.encode_image(img) if bg_removal_model is not None else None
+        images = runtime.comfy_to_pil(image, mask if mask is not None else cut(image))
+        for extra in (image_2, image_3, image_4):
+            if extra is not None:
+                images += runtime.comfy_to_pil(extra[:1], cut(extra[:1]))
+        if len(images) > 4:
+            raise ValueError(f"BLIP-3D takes at most four views of one object (got {len(images)}).")
         return _run(blip3d, seed, structure_steps, shape_steps, material_steps, faces, texture_size, images=images)
 
 

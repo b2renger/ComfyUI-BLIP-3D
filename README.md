@@ -12,19 +12,22 @@ materials: base colour, metallic and roughness.
 | Node | In | Out |
 |---|---|---|
 | **BLIP-3D Loader** | the model folders; *offload* (default on) | `BLIP3D_MODEL` |
-| **BLIP-3D Image to 3D** | `image` (one picture, or a batch of 2-4 views of the same object), `mask` (optional foreground mask, white = object), seed | `model_3d` (textured GLB), `shape_only` (untextured GLB), `info` |
+| **BLIP-3D Image to 3D** | `image` (one picture, or a batch of 2-4 views of the same object); optional `image_2`-`image_4` (more views, any size each), `bg_removal_model` (every picture is cut out with it), `mask` (foreground mask for the first picture, white = object); seed | `model_3d` (textured GLB), `shape_only` (untextured GLB), `info` |
 | **BLIP-3D Text to 3D** | `prompt`, seed | the same |
 
 The outputs are ComfyUI 3D files (`FILE_3D_GLB`): connect them to the built-in **Save 3D Model** node, which saves
 the GLB and shows it in a 3D viewer. Advanced inputs: steps per stage (24 each, BLIP-3D's preset), target face
 count (200,000) and texture size (2048).
 
-BLIP-3D wants the object on its own. Connect the built-in **Remove Background** node's mask to `mask`. (Load
-Image's own mask is the other way round, transparent = 1: invert it first.) Without a mask the whole frame is
-treated as the object.
+BLIP-3D wants the object on its own. Connect the built-in **Load Background Removal Model** (BiRefNet) to
+`bg_removal_model`, and every picture, extra views included, is cut out before it reaches BLIP-3D. Alternatively,
+give the first picture a foreground mask in `mask`, for example the built-in **Remove Background** node's mask.
+(Load Image's own mask is the other way round, transparent = 1: invert it first.) With neither, the whole frame
+is treated as the object.
 
-For several views, batch them with the built-in **Batch Images** node. The views need no camera poses and can
-come in any order.
+For several views, connect up to three more pictures of the same object to `image_2`-`image_4`. Each can have
+its own size, and an input left unconnected is simply not used. The views need no camera poses and can come in
+any order. A batch of 2-4 same-size pictures in `image` works too.
 
 ## What it costs
 
@@ -90,5 +93,7 @@ On the setup above:
 - **One picture:** a photo of a cane armchair gave the wood grain, the cane weave and the A-shaped legs. A clay
   cartoon character came out complete from every side, back included. A desk lamp kept its base, stem and head,
   but its cable came apart from the base.
-- **Several views:** three views of an object gave the right shape. Feeding it flat, unlit renders of a 3D model
-  gave a black material, so use photos or lit renders.
+- **Several views:** a character sheet (front, side and back of one person) gave the back of her red rucksack
+  round, with its front pocket and zip, as in the back picture. From the front picture alone, the back was
+  invented as a flat pink panel. Feeding it flat, unlit renders of a 3D model gave the right shape but a black
+  material, so use photos or lit pictures.
