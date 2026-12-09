@@ -1,0 +1,7 @@
+# Most of this is already in a ComfyUI install. The compiled TRELLIS.2 kernels are NOT pip-installable from PyPI:
+# see "Install" in README.md.
+transformers>=4.57
+safetensors
+pyyaml
+trimesh
+opencv-python

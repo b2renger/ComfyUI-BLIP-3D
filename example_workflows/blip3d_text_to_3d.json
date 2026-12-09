@@ -1,0 +1,319 @@
+{
+  "id": "95f7f16f-dbe8-40ce-b0f4-9ce7b9d590e1",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [
+        100,
+        -130
+      ],
+      "size": [
+        520,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "ComfyQ bundle",
+      "properties": {},
+      "widgets_values": [
+        "3d_blip3d_text_to_model\n\nThe editable version of a ComfyQ bundle, generated from its .api.json\nthrough ComfyUI's own frontend (tools/api-to-ui).\n\nComfyQ RUNS the .api.json, not this file: saving an edit here changes\nnothing ComfyQ runs. To make it run your edit, follow \"After editing a\ngraph in ComfyUI\" in tools/api-to-ui/README.md (convert with\ntools/ui-to-api into a scratch folder, check, then replace <id>.api.json)."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4,
+      "type": "BLIP3DLoader",
+      "pos": [
+        100,
+        130
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "text_encoder",
+          "name": "text_encoder",
+          "type": "COMBO",
+          "widget": {
+            "name": "text_encoder"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "offload",
+          "name": "offload",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "offload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "blip3d",
+          "name": "blip3d",
+          "type": "BLIP3D_MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "BLIP3DLoader"
+      },
+      "widgets_values": [
+        "BLIP-3D",
+        "Qwen3-VL-2B-Instruct",
+        true
+      ],
+      "widgets_values_named": {
+        "model": "BLIP-3D",
+        "text_encoder": "Qwen3-VL-2B-Instruct",
+        "offload": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "BLIP3DTextTo3D",
+      "pos": [
+        470,
+        130
+      ],
+      "size": [
+        400,
+        296
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "blip3d",
+          "name": "blip3d",
+          "type": "BLIP3D_MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "structure_steps",
+          "name": "structure_steps",
+          "type": "INT",
+          "widget": {
+            "name": "structure_steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shape_steps",
+          "name": "shape_steps",
+          "type": "INT",
+          "widget": {
+            "name": "shape_steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "material_steps",
+          "name": "material_steps",
+          "type": "INT",
+          "widget": {
+            "name": "material_steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "faces",
+          "name": "faces",
+          "type": "INT",
+          "widget": {
+            "name": "faces"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "texture_size",
+          "name": "texture_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "texture_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "model_3d",
+          "name": "model_3d",
+          "type": "FILE_3D_GLB",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "shape_only",
+          "name": "shape_only",
+          "type": "FILE_3D_GLB",
+          "links": null
+        },
+        {
+          "localized_name": "info",
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "BLIP3DTextTo3D"
+      },
+      "widgets_values": [
+        "a red wooden chair with a woven rattan seat",
+        0,
+        "randomize",
+        24,
+        24,
+        24,
+        200000,
+        "2048"
+      ],
+      "widgets_values_named": {
+        "prompt": "a red wooden chair with a woven rattan seat",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "structure_steps": 24,
+        "shape_steps": 24,
+        "material_steps": 24,
+        "faces": 200000,
+        "texture_size": "2048"
+      }
+    },
+    {
+      "id": 6,
+      "type": "SaveGLB",
+      "pos": [
+        970,
+        130
+      ],
+      "size": [
+        400,
+        550
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mesh",
+          "name": "mesh",
+          "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+          "link": 2
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "PREVIEW_3D",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.47.5",
+        "Node name for S&R": "SaveGLB"
+      },
+      "widgets_values": [
+        "3d/blip3d",
+        ""
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "3d/blip3d",
+        "image": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      5,
+      0,
+      "BLIP3D_MODEL"
+    ],
+    [
+      2,
+      5,
+      0,
+      6,
+      0,
+      "FILE_3D_GLB"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        416,
+        110
+      ]
+    }
+  },
+  "version": 0.4
+}

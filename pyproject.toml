@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-blip-3d"
+description = "BLIP-3D (Salesforce AI Research) in ComfyUI: text, one picture or 2-4 unposed views to a 3D model with PBR materials. Non-commercial (CC BY-NC 4.0)."
+version = "0.1.0"
+license = { file = "LICENSE" }
+
+[project.urls]
+Repository = "https://github.com/b2renger/ComfyUI-BLIP-3D"
+
+[tool.comfy]
+PublisherId = "b2renger"
+DisplayName = "ComfyUI-BLIP-3D"
