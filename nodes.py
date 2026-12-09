@@ -11,6 +11,10 @@ from . import runtime
 
 MODELS = folder_paths.models_dir
 folder_paths.add_model_folder_path("blip3d", os.path.join(MODELS, "blip3d"))
+try:
+    runtime.install_free_hook()
+except Exception as e:                      # never stop ComfyUI from starting over this
+    print(f"[BLIP-3D] could not hook ComfyUI's unload ({e}); Free memory will not release BLIP-3D")
 
 LICENCE_NOTE = ("BLIP-3D (Salesforce AI Research) is licensed CC BY-NC 4.0: non-commercial use only, "
                 "and its outputs carry the same restriction.")

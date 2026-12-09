@@ -121,6 +121,7 @@ class Blip3D:
         if missing:
             raise FileNotFoundError("BLIP-3D: these weights are missing:\n  " + "\n  ".join(missing))
         self.paths, self.offload = paths, offload
+        self._parked = False
         t0 = time.time()
         park = "cpu" if offload else "cuda"
         self.towers = {k: load_tower(k, os.path.join(paths.towers, f"{k}_ema"), device=park, layout="released")
@@ -162,7 +163,15 @@ class Blip3D:
             self.dec.shape.to(device)
             self.dec.tex.to(device)
 
+    def ensure_resident(self):
+        """With offload off everything lives on the GPU; bring it back if an unload parked it."""
+        if not self.offload and self._parked:
+            for p in ("encoder", "ss", "shape", "tex", "dec_ss", "dec"):
+                self._place(p, "cuda")
+            self._parked = False
+
     def unload(self):
+        self._parked = True
         for t in self.towers.values():
             _move_tower(t, "cpu")
         self._encoder_to("cpu")
@@ -179,6 +188,43 @@ def _free_cuda():
 
 _cache_lock = threading.Lock()
 _cache: Dict[tuple, Blip3D] = {}
+
+
+def drop_cache() -> int:
+    """Forget every loaded BLIP-3D (VRAM and system memory). Returns how many were dropped."""
+    with _cache_lock:
+        n = len(_cache)
+        for m in _cache.values():
+            m.unload()
+        _cache.clear()
+    if n:
+        _free_cuda()
+        log.info("BLIP-3D unloaded (%d)", n)
+    return n
+
+
+def install_free_hook() -> None:
+    """BLIP-3D is not one of ComfyUI's managed models, so "unload models" (the /free route, the Free memory button,
+    an out-of-memory error, --disable-smart-memory) would never release it: about 20 GB of system memory held until
+    ComfyUI stops, and a calibration after it measures no load. Wrap comfy.model_management.unload_all_models so every
+    one of those also drops BLIP-3D. The wrapper is looked up by attribute at each call site, so wrapping is enough."""
+    import comfy.model_management as mm
+    if getattr(mm.unload_all_models, "_blip3d_orig", None) is not None:
+        return
+    orig = mm.unload_all_models
+
+    def unload_all_models(*args, **kwargs):
+        out = orig(*args, **kwargs)
+        drop_cache()
+        return out
+
+    unload_all_models._blip3d_orig = orig
+    mm.unload_all_models = unload_all_models
+
+
+def _unload_comfy_models_only() -> None:
+    import comfy.model_management as mm
+    getattr(mm.unload_all_models, "_blip3d_orig", mm.unload_all_models)()
 
 
 def get_model(paths: ModelPaths, offload: bool) -> Blip3D:
@@ -256,8 +302,9 @@ def generate(model: Blip3D, *, images: Optional[List[Image.Image]] = None, text:
     from blip3d.infer.presets import preset_for
     from blip3d.infer.stages import occ_to_coords, sample_shape, sample_ss_released, sample_tex
 
-    mm.unload_all_models()                       # ComfyUI's own models out of the way; BLIP-3D is not one of them
+    _unload_comfy_models_only()                  # ComfyUI's own models out of the way, not this one
     mm.soft_empty_cache()
+    model.ensure_resident()
     t0 = time.time()
     if text is not None:
         prep = P.prep_text(text, qwen_path=model.paths.qwen, template=0)

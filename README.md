@@ -78,6 +78,8 @@ another pack's copy. Its attention and sparse-convolution backends are set when 
 FlashAttention 2 and flex_gemm, as in BLIP-3D's evaluation. The environment is then restored. Two environment
 variables override this: `BLIP3D_ATTN=sdpa` (no flash_attn) and `BLIP3D_FUSED_MODULATE=0` (no Triton kernels).
 
+BLIP-3D is not one of ComfyUI's managed models. The pack therefore wraps ComfyUI's *unload all models* call, so ComfyUI's Free memory (the `/free` route), an out-of-memory error or `--disable-smart-memory` also release it from VRAM and system memory. The next run loads it again, about 40 s.
+
 The unified BLIP-3D model and the 1024³ cascade are not released yet.
 
 ## Tested
